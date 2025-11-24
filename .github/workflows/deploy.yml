@@ -1,0 +1,37 @@
+name: Deploy to Netlify
+
+on:
+  push:
+    branches: [ master ]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Setup Node.js
+      uses: actions/setup-node@v3
+      with:
+        node-version: '18'
+        
+    - name: Install dependencies
+      run: npm install
+      
+    - name: Create .env file for deployment
+      run: |
+        cat > .env << EOF
+        BOT_TOKEN=${{ secrets.BOT_TOKEN }}
+        GH_TOKEN=${{ secrets.GH_TOKEN }}
+        GH_USERNAME=${{ secrets.GH_USERNAME }}
+        NETLIFY_TOKEN=${{ secrets.NETLIFY_TOKEN }}
+        CLOUDFLARE_API_TOKEN=${{ secrets.CLOUDFLARE_API_TOKEN }}
+        CLOUDFLARE_ZONE_ID=${{ secrets.CLOUDFLARE_ZONE_ID }}
+        CLOUDFLARE_DOMAIN=${{ secrets.CLOUDFLARE_DOMAIN }}
+        EOF
+        
+    - name: Deploy to Netlify
+      run: npx netlify-cli deploy --prod --dir=.
+      env:
+        NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_TOKEN }}

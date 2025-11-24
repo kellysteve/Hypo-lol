@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KellySteve Developer Bot - Telegram Coding Assistant</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header Styles */
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            color: white;
+        }
+
+        .logo {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .tagline {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .telegram-btn {
+            display: inline-block;
+            background: #0088cc;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            margin: 10px;
+        }
+
+        .netlify-btn {
+            display: inline-block;
+            background: #00c7ff;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            margin: 10px;
+        }
+
+        .github-btn {
+            display: inline-block;
+            background: #333;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            margin: 10px;
+        }
+
+        .telegram-btn:hover {
+            background: #0077b3;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .netlify-btn:hover {
+            background: #00b3e6;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .github-btn:hover {
+            background: #555;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Features Section */
+        .features {
+            background: white;
+            border-radius: 20px;
+            padding: 60px 40px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: #333;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease;
+            border: 1px solid #e9ecef;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .feature-card p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .command {
+            background: #333;
+            color: #00ff9d;
+            padding: 8px 12px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+
+        /* Environment Setup Section */
+        .environment-setup {
+            background: #2c3e50;
+            color: white;
+            border-radius: 20px;
+            padding: 60px 40px;
+            margin: 40px 0;
+        }
+
+        .setup-steps {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .setup-step {
+            background: rgba(255,255,255,0.1);
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .setup-step h3 {
+            color: #00ff9d;
+            margin-bottom: 15px;
+        }
+
+        .code-block {
+            background: #1a1a1a;
+            color: #00ff9d;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+
+        .warning {
+            background: #ff6b6b;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 5px solid #ff4757;
+        }
+
+        .success {
+            background: #00d4a0;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 5px solid #00ff9d;
+        }
+
+        /* Commands Section */
+        .commands {
+            background: white;
+            border-radius: 20px;
+            padding: 60px 40px;
+            margin: 40px 0;
+        }
+
+        .commands-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .command-group {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid #e9ecef;
+        }
+
+        .command-group h3 {
+            margin-bottom: 20px;
+            color: #667eea;
+        }
+
+        .command-item {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .command-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        /* Netlify Deployment Section */
+        .netlify-deployment {
+            background: linear-gradient(135deg, #00c7ff 0%, #00d4a0 100%);
+            color: white;
+            padding: 60px 40px;
+            margin: 40px 0;
+            border-radius: 20px;
+        }
+
+        .deployment-info {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .deploy-card {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            margin-bottom: 30px;
+        }
+
+        .status-badge {
+            background: #00ff9d;
+            color: #333;
+            padding: 8px 20px;
+            border-radius: 25px;
+            display: inline-block;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: white;
+            background: rgba(0,0,0,0.1);
+            border-radius: 20px;
+            margin-top: 60px;
+        }
+
+        .social-links {
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            color: white;
+            margin: 0 10px;
+            font-size: 1.2rem;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: #00ff9d;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .tagline {
+                font-size: 1.2rem;
+            }
+            
+            .features, .environment-setup, .commands, .netlify-deployment {
+                padding: 40px 20px;
+            }
+            
+            .telegram-btn, .netlify-btn, .github-btn {
+                display: block;
+                margin: 10px auto;
+                max-width: 250px;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .glow {
+            box-shadow: 0 0 20px rgba(0, 199, 255, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="animate">
+            <div class="logo">🤖</div>
+            <h1>KellySteve Developer Bot</h1>
+            <p class="tagline">Your AI-powered coding assistant on Telegram • Secure Environment Setup</p>
+            <div class="button-group">
+                <a href="https://t.me/KellySteveDevBot" class="telegram-btn" target="_blank">
+                    🚀 Start Coding on Telegram
+                </a>
+                <a href="https://github.com/kellysteve/Fun" class="github-btn" target="_blank">
+                    📁 View on GitHub
+                </a>
+            </div>
+        </header>
+
+        <!-- Environment Setup Section -->
+        <section class="environment-setup">
+            <h2 class="section-title">🔐 Environment Setup Guide</h2>
+            <div class="setup-steps">
+                <div class="setup-step animate">
+                    <h3>📝 Step 1: Create Environment Variables</h3>
+                    <p>Create a <strong>.env</strong> file in your project root with these variables:</p>
+                    <div class="code-block">
+# Telegram Bot Configuration<br>
+BOT_TOKEN=your_telegram_bot_token_here<br>
+<br>
+# GitHub Configuration<br>
+GH_TOKEN=your_github_personal_access_token<br>
+GH_USERNAME=your_github_username<br>
+<br>
+# Netlify Configuration<br>
+NETLIFY_TOKEN=your_netlify_access_token<br>
+<br>
+# Cloudflare Configuration<br>
+CLOUDFLARE_API_TOKEN=your_cloudflare_api_token<br>
+CLOUDFLARE_ZONE_ID=your_cloudflare_zone_id<br>
+CLOUDFLARE_DOMAIN=your_domain_here
+                    </div>
+                    <div class="warning">
+                        ⚠️ <strong>Important:</strong> Never commit your .env file to GitHub! It's already in .gitignore for security.
+                    </div>
+                </div>
+
+                <div class="setup-step animate">
+                    <h3>🔧 Step 2: Get Your API Tokens</h3>
+                    <p><strong>Telegram Bot Token:</strong> Message @BotFather on Telegram to create a bot</p>
+                    <p><strong>GitHub Token:</strong> Go to GitHub Settings → Developer settings → Personal access tokens</p>
+                    <p><strong>Netlify Token:</strong> Netlify dashboard → User settings → Applications → Personal access tokens</p>
+                    <p><strong>Cloudflare Token:</strong> Cloudflare dashboard → My Profile → API Tokens</p>
+                </div>
+
+                <div class="setup-step animate">
+                    <h3>🚀 Step 3: Deploy with Environment Variables</h3>
+                    <p><strong>For Netlify Deployment:</strong></p>
+                    <div class="code-block">
+1. Go to Netlify dashboard → Site settings<br>
+2. Click "Environment variables"<br>
+3. Add all variables from your .env file<br>
+4. Redeploy your site
+                    </div>
+                    <div class="success">
+                        ✅ Your bot will automatically use environment variables from Netlify's secure storage!
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features">
+            <h2 class="section-title">🚀 Bot Features</h2>
+            <div class="features-grid">
+                <div class="feature-card animate">
+                    <div class="feature-icon">💻</div>
+                    <h3>AI Coding Assistant</h3>
+                    <p>Get AI-powered help with any programming language.</p>
+                    <span class="command">/code</span>
+                </div>
+
+                <div class="feature-card animate">
+                    <div class="feature-icon">📁</div>
+                    <h3>GitHub Integration</h3>
+                    <p>Upload and manage projects on GitHub directly.</p>
+                    <span class="command">/upload</span>
+                </div>
+
+                <div class="feature-card animate">
+                    <div class="feature-icon">☁️</div>
+                    <h3>Netlify Deployment</h3>
+                    <p>Deploy your projects to Netlify with one command.</p>
+                    <span class="command">/netlify</span>
+                </div>
+
+                <div class="feature-card animate">
+                    <div class="feature-icon">🌐</div>
+                    <h3>Cloudflare DNS</h3>
+                    <p>Create and manage subdomains on your domain.</p>
+                    <span class="command">/subdomain</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Netlify Deployment Section -->
+        <section class="netlify-deployment">
+            <h2 class="section-title">☁️ Netlify Hosting</h2>
+            <div class="deployment-info">
+                <div class="deploy-card">
+                    <h3>🚀 Secure Deployment</h3>
+                    <p>Your environment variables are securely stored in Netlify</p>
+                    <div class="status-badge glow">Environment Variables: Secure</div>
+                </div>
+                
+                <div class="deploy-card">
+                    <h4>Deployment Status:</h4>
+                    <div class="code-block" style="background: rgba(255,255,255,0.2); color: white;">
+✅ Environment Variables: Encrypted<br>
+✅ HTTPS: Enabled<br>
+✅ Global CDN: Active<br>
+✅ Auto Deploys: Configured<br>
+✅ Secret Scanning: Active
+                    </div>
+                    <a href="https://app.netlify.com/start/deploy" class="netlify-btn" target="_blank">
+                        🚀 Deploy Your Own
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Commands Section -->
+        <section class="commands">
+            <h2 class="section-title">🛠️ Available Commands</h2>
+            <div class="commands-grid">
+                <div class="command-group animate">
+                    <h3>💻 Coding Zone</h3>
+                    <div class="command-item">
+                        <strong>/code</strong> - AI coding assistant
+                    </div>
+                    <div class="command-item">
+                        <strong>/files</strong> - Manage code files
+                    </div>
+                    <div class="command-item">
+                        <strong>/run</strong> - Test code snippets
+                    </div>
+                </div>
+
+                <div class="command-group animate">
+                    <h3>🚀 Deployment</h3>
+                    <div class="command-item">
+                        <strong>/upload</strong> - Upload to GitHub
+                    </div>
+                    <div class="command-item">
+                        <strong>/netlify</strong> - Deploy to Netlify
+                    </div>
+                    <div class="command-item">
+                        <strong>/subdomain</strong> - Create subdomains
+                    </div>
+                </div>
+
+                <div class="command-group animate">
+                    <h3>🛠️ Utilities</h3>
+                    <div class="command-item">
+                        <strong>/copilot</strong> - AI developer ideas
+                    </div>
+                    <div class="command-item">
+                        <strong>/catbox</strong> - File sharing
+                    </div>
+                    <div class="command-item">
+                        <strong>/cancel</strong> - Cancel operation
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="animate">
+            <h3>KellySteve Developer Bot</h3>
+            <p>Secure • Professional • Powered by Environment Variables</p>
+            <div class="social-links">
+                <a href="https://github.com/kellysteve" target="_blank" title="GitHub">💻 GitHub</a>
+                <a href="https://t.me/KellySteveDevBot" target="_blank" title="Telegram Bot">🤖 Telegram Bot</a>
+                <a href="https://ktech.net.ng" target="_blank" title="Website">🌐 Website</a>
+            </div>
+            <p style="margin-top: 20px; opacity: 0.7;">
+                &copy; 2024 KellySteve Developer Bot. All rights reserved.<br>
+                <small>Environment variables are securely managed and never exposed in code</small>
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // Add animation on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            document.querySelectorAll('.feature-card, .setup-step, .command-group').forEach((el) => {
+                observer.observe(el);
+            });
+        });
+
+        // Add glow effect to status badge
+        setInterval(() => {
+            const badge = document.querySelector('.status-badge');
+            badge.classList.toggle('glow');
+        }, 2000);
+    </script>
+</body>
+</html>

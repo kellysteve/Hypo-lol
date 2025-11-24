@@ -1,0 +1,15 @@
+[build]
+  publish = "."
+  command = "echo 'No build required for Node.js bot'"
+
+[build.environment]
+  NODE_VERSION = "18"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Functions configuration (optional - for serverless)
+[functions]
+  directory = "netlify/functions"
